@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小区车库管理系统</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>小区车库管理系统</h1>
+      <p>Java 后端 REST 接口 + Web 前端管理页面</p>
+    </div>
+    <div class="status-pill">管理员工作台</div>
+  </header>
+
+  <main class="shell">
+    <nav class="sidebar">
+      <button class="nav active" data-view="dashboard">数据看板</button>
+      <button class="nav" data-view="owners">车主维护</button>
+      <button class="nav" data-view="spaces">车位维护</button>
+      <button class="nav" data-view="entry">车辆入场</button>
+      <button class="nav" data-view="exit">车辆出场</button>
+      <button class="nav" data-view="records">停车记录</button>
+    </nav>
+
+    <section class="workspace">
+      <section class="view active" id="dashboard">
+        <div class="metrics">
+          <article><span>总车位</span><strong id="totalSpaces">0</strong></article>
+          <article><span>空闲车位</span><strong id="freeSpaces">0</strong></article>
+          <article><span>临时空闲</span><strong id="temporaryFree">0</strong></article>
+          <article><span>空闲率</span><strong id="freeRate">0%</strong></article>
+          <article><span>收费合计</span><strong id="totalIncome">0 元</strong></article>
+        </div>
+        <div class="two-column">
+          <section class="panel">
+            <h2>车位使用情况</h2>
+            <div id="spaceGrid" class="space-grid"></div>
+          </section>
+          <section class="panel">
+            <h2>在场车辆</h2>
+            <table>
+              <thead><tr><th>车牌</th><th>车位</th><th>类型</th><th>入场时间</th></tr></thead>
+              <tbody id="activeRecordRows"></tbody>
+            </table>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="owners">
+        <section class="panel">
+          <h2>车主信息维护</h2>
+          <form id="ownerForm" class="form-grid">
+            <label>姓名<input name="name" required placeholder="李明"></label>
+            <label>电话<input name="phone" required placeholder="13800000000"></label>
+            <label>车牌<input name="plateNumber" required placeholder="川A12345"></label>
+            <label>颜色<input name="carColor" required placeholder="白色"></label>
+            <label>停车卡号<input name="cardNumber" placeholder="CARD-A12345"></label>
+            <label>专用车位<select name="dedicatedSpaceCode" id="ownerSpaceSelect"><option value="">无</option></select></label>
+            <button type="submit">保存车主</button>
+          </form>
+          <table>
+            <thead><tr><th>姓名</th><th>电话</th><th>车牌</th><th>颜色</th><th>停车卡</th><th>专用车位</th></tr></thead>
+            <tbody id="ownerRows"></tbody>
+          </table>
+        </section>
+      </section>
+
+      <section class="view" id="spaces">
+        <section class="panel">
+          <h2>车位信息维护</h2>
+          <form id="spaceForm" class="form-grid">
+            <label>车位编号<input name="code" required placeholder="B-006"></label>
+            <label>类型<select name="type"><option value="DEDICATED">业主专用车位</option><option value="TEMPORARY">临时车位</option></select></label>
+            <label>区域<input name="area" required placeholder="地下一层B区"></label>
+            <button type="submit">保存车位</button>
+          </form>
+          <table>
+            <thead><tr><th>编号</th><th>类型</th><th>区域</th><th>租用车主</th><th>占用车辆</th><th>状态</th></tr></thead>
+            <tbody id="spaceRows"></tbody>
+          </table>
+        </section>
+      </section>
+
+      <section class="view" id="entry">
+        <section class="panel narrow">
+          <h2>车辆入场登记</h2>
+          <form id="entryForm" class="form-grid single">
+            <label>车牌<input name="plateNumber" required placeholder="川A12345"></label>
+            <label>入口<select name="gate"><option>左侧入口</option><option>右侧入口</option></select></label>
+            <label>入场时间<input name="entryTime" type="datetime-local" required></label>
+            <button type="submit">办理入场</button>
+          </form>
+          <p class="message" id="entryMessage"></p>
+        </section>
+      </section>
+
+      <section class="view" id="exit">
+        <section class="panel narrow">
+          <h2>车辆出场收费</h2>
+          <form id="exitForm" class="form-grid single">
+            <label>车牌<input name="plateNumber" required placeholder="川A12345"></label>
+            <label>出口<select name="gate"><option>左侧出口</option><option>右侧出口</option></select></label>
+            <label>出场时间<input name="exitTime" type="datetime-local" required></label>
+            <button type="submit">结算出场</button>
+          </form>
+          <p class="message" id="exitMessage"></p>
+        </section>
+      </section>
+
+      <section class="view" id="records">
+        <section class="panel">
+          <h2>停车记录查询</h2>
+          <div class="filter"><input id="recordKeyword" placeholder="按车牌、车位、状态筛选"></div>
+          <table>
+            <thead><tr><th>车牌</th><th>停车卡</th><th>车位</th><th>入场</th><th>出场</th><th>费用</th><th>状态</th></tr></thead>
+            <tbody id="recordRows"></tbody>
+          </table>
+        </section>
+      </section>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
